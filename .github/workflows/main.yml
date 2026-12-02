@@ -31,3 +31,17 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - run: echo "All checks passed"
+
+  parallel-demo:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: mise run setup
+      - parallel:
+          - name: Parallel Lint
+            run: mise run lint
+          - name: Parallel Test
+            run: mise run test
+      - name: Checks parallel completed
+        run: echo 'Both parallel checks passed'
