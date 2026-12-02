@@ -1,4 +1,5 @@
 CI training
+Новая ветка ci-training
 
 # Example app for CI Hexlet course
 
