@@ -32,16 +32,21 @@ jobs:
     steps:
       - run: echo "All checks passed"
 
-  parallel-demo:
+  background-demo:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
-      - parallel:
-          - name: Parallel Lint
-            run: mise run lint
-          - name: Parallel Test
-            run: mise run test
-      - name: Checks parallel completed
-        run: echo 'Both parallel checks passed'
+      - name: Test
+        id: tests
+        background: true
+        run: mise run test
+      - name: Lint
+        run: mise run lint
+      - name: Wait for tests
+        wait: tests
+      - name: Wait for remaining work
+        wait-all:
+      - name: Checks background completed
+        run: echo 'Background checks passed'
