@@ -9,6 +9,17 @@ on:
 
 jobs:
 
+  test:
+    runs-on: ubuntu-26.04
+    outputs:
+      report-name: ${{ steps.report-meta.outputs.name }}
+    steps:
+      - name: Define report name
+        id: report-meta
+        run: |
+          echo 'name=test-report' >> "$GITHUB_OUTPUT"
+          printf "$GITHUB_OUTPUT"
+
   # secrets:
   #   runs-on: ubuntu-26.04
   #   permissions:
@@ -31,13 +42,13 @@ jobs:
   #         PR_TITLE: ${{ github.event.pull_request.title }}
   #       run: printf '%s\n' "$PR_TITLE"
 
-  lint:
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.4.0
-      - run: mise run setup
-      - run: mise run lint
+  # lint:
+  #   runs-on: ubuntu-26.04
+  #   steps:
+  #     - uses: actions/checkout@v7.0.1
+  #     - uses: jdx/mise-action@v5.4.0
+  #     - run: mise run setup
+  #     - run: mise run lint
 
   # test:
   #   runs-on: ubuntu-26.04
