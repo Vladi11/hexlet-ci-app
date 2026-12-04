@@ -17,11 +17,13 @@ jobs:
         os: [ubuntu-24.04, ubuntu-26.04]
         exclude:
           - os: ubuntu-26.04
-            task: lint
+            task: Lint
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
+      - name: Lint
+        run: mise run lint
       - name: Test
         run: mise run test
       - name: Save test report
