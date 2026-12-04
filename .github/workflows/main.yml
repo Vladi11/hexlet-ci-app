@@ -15,14 +15,12 @@ jobs:
       max-parallel: 2
       matrix:
         os: [ubuntu-24.04, ubuntu-26.04]
-        exclude:
-          - os: ubuntu-26.04
-            task: Lint
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
       - name: Lint
+        if: ${{ matrix.os != 'ubuntu-26.04' }}
         run: mise run lint
       - name: Test
         run: mise run test
